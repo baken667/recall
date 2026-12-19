@@ -13,6 +13,7 @@ use axum::{
     routing::{get, post},
 };
 use base64::{Engine as _, prelude::BASE64_URL_SAFE_NO_PAD as BASE64};
+use rsa::sha2::{Digest, Sha256};
 use rsa::{
     RsaPrivateKey,
     pkcs1v15::SigningKey,
@@ -20,7 +21,6 @@ use rsa::{
     traits::PublicKeyParts,
 };
 use serde_json::{Value, json};
-use sha2::{Digest, Sha256};
 
 type Params = HashMap<String, String>;
 

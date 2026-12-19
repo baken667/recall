@@ -26,7 +26,7 @@
     "@recall/ui": "workspace:*",
     "d3-force": "^3.0.1",
     "fflate": "^0.8.4",
-    "highlight.js": "~11.11.1",
+    "highlight.js": "~11.13.0",
     "lowlight": "^3.3.0",
     "markdown-it": "^15.1.1",
     "prosemirror-commands": "^1.7.2",

@@ -103,7 +103,7 @@ async fn main() -> Result<()> {
         ..Default::default()
     };
     let store: Arc<dyn ObjectStore> = Arc::new(ThrottledStore::new(s3, config));
-    let ws = Workspace::new(store, &format!("bench{}", Ulid::new()));
+    let ws = Workspace::new(store, &format!("bench{}", Ulid::generate()));
     let dir = tempfile::tempdir()?;
 
     println!("--- {total} documents, +{} ms per request", latency.as_millis());

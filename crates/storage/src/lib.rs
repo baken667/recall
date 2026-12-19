@@ -172,7 +172,7 @@ impl Workspace {
 
     async fn append_entry(&self, doc: &str, notice: bool, data: Vec<u8>) -> Result<LogEntry> {
         let entry = LogEntry {
-            id: Ulid::new(),
+            id: Ulid::generate(),
             doc: doc.to_owned(),
             notice,
         };
@@ -182,7 +182,7 @@ impl Workspace {
 
     pub async fn put_snapshot(&self, doc: &str, snapshot: Vec<u8>) -> Result<String> {
         check_id(doc)?;
-        let id = Ulid::new().to_string();
+        let id = Ulid::generate().to_string();
         self.put(&format!("docs/{doc}/{id}"), snapshot).await?;
         Ok(id)
     }
@@ -396,7 +396,7 @@ impl Workspace {
     /// Stores a packed index and removes the previous ones.
     pub async fn put_index(&self, version: u32, data: Vec<u8>) -> Result<()> {
         let old = self.indexes(version).await?;
-        self.put(&format!("index/{version}/{}", Ulid::new()), data)
+        self.put(&format!("index/{version}/{}", Ulid::generate()), data)
             .await?;
         self.delete(old).await
     }
@@ -457,7 +457,7 @@ pub async fn check_format(store: &dyn ObjectStore) -> Result<()> {
 
 /// Checks on throwaway objects that a storage does what Recall relies on.
 pub async fn doctor(store: Arc<dyn ObjectStore>) -> Vec<(&'static str, Result<()>)> {
-    let ws = Workspace::new(store, &format!("doctor{}", Ulid::new()));
+    let ws = Workspace::new(store, &format!("doctor{}", Ulid::generate()));
     let listing = async {
         for id in ["a", "b", "c"] {
             ws.put(

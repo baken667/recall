@@ -2,6 +2,8 @@
 <script module lang="ts">
   import ArrowLeft from '@lucide/svelte/icons/arrow-left'
   import Bold from '@lucide/svelte/icons/bold'
+  import Bug from '@lucide/svelte/icons/bug'
+  import Star from '@lucide/svelte/icons/star'
   import Bot from '@lucide/svelte/icons/bot'
   import Box from '@lucide/svelte/icons/box'
   import Check from '@lucide/svelte/icons/check'
@@ -110,6 +112,8 @@
     upload: Upload,
     graph: Waypoints,
     tag: Hash,
+    star: Star,
+    bug: Bug,
     fit: Maximize,
     external: ExternalLink,
     ai: Bot,

@@ -2,6 +2,17 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- Links to the source code, releases and the list of problems in Settings, under About
+- One request for a star, for those who have opened Recall on three different days
+
+### Changed
+
+- Building from source without `--release` is three times faster
+
 ## 0.1.0 - 2026-12-20
 
 The first public version.

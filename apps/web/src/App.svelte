@@ -14,6 +14,7 @@
   import Settings from './views/Settings.svelte'
   import Sidebar from './views/Sidebar.svelte'
   import SignIn from './views/SignIn.svelte'
+  import Star from './views/Star.svelte'
   import Tags from './views/Tags.svelte'
   import Tasks from './views/Tasks.svelte'
 
@@ -97,5 +98,6 @@
 
 <Settings />
 
+{#if app.me && !app.guest}<Star />{/if}
 <Toaster message={app.notice} />
 </Provider>

@@ -20,6 +20,8 @@ const choices = {
   graphAlone: [true, false],
   graphMissing: [true, false],
   graphTags: [false, true],
+  /** The person has seen the request for a star. */
+  starAsked: [false, true],
 } as const
 
 export type Settings = { -readonly [K in keyof typeof choices]: (typeof choices)[K][number] } & {

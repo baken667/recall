@@ -13,12 +13,12 @@
 - [x] Tags
 - [x] Colors for code
 - [x] Shortcuts that can be changed
+- [x] Ready builds and a Docker image
 
 ## Before 1.0
 
 - [ ] To-dos: tasks from all pages in one place
 - [ ] Real-time collaboration
-- [ ] Docker image in the GitHub Container Registry
 - [ ] Command line tool that signs in to a server
 - [ ] Deployment to Cloudflare, Vercel and Render
 - [ ] Desktop app with the same editor, and a menu bar app

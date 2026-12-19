@@ -83,3 +83,12 @@ jobs:
           test -s notes.md
           printf '\nHow to install: https://github.com/%s/blob/%s/docs/installation.md\n' "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" >> notes.md
       - run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Recall ${GITHUB_REF_NAME#v}" --notes-file notes.md
+
+  image:
+    needs: publish
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+    with:
+      tag: ${{ github.ref_name }}

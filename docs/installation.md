@@ -36,6 +36,38 @@ next to `recall-server`.
 The programs are not signed by Apple. If macOS refuses to open them after a download in a browser, allow them in
 the unpacked folder: `xattr -dr com.apple.quarantine .`
 
+## Docker
+
+`ghcr.io/baken667/recall` has the server for x64 and arm64. `latest` is the newest release, `0.1` the newest 0.1.x, and
+`0.1.1` never changes.
+
+```yaml
+# compose.yaml
+services:
+  recall:
+    image: ghcr.io/baken667/recall:0.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["recall:/data"]
+    environment:
+      RECALL_FOLDER: /data
+      RECALL_URL: https://recall.example.com
+      OIDC_ISSUER: https://id.example.com
+      OIDC_CLIENT_ID: recall
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+volumes:
+  recall:
+```
+
+To use a bucket, set `RECALL_BUCKET` and its keys instead of `RECALL_FOLDER`, and leave out the volume. The steps around
+it are the same as in [Server for a team](#server-for-a-team).
+
+- The server runs as user 65532. If you mount a folder of the computer in place of the volume, this user has to be able to
+  write there.
+- The image has no fonts for emoji, Chinese, Japanese and Korean. Mount some for PDF: `/usr/share/fonts:/usr/share/fonts:ro`.
+- `RECALL_AUTH=none` does not work with published ports, because then the server would accept connections from outside the
+  container. To use Recall alone, take the [archive](#download).
+
 ## From source
 
 You need a recent stable [Rust](https://rustup.rs), and [Bun](https://bun.sh) for the web interface.

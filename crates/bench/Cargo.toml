@@ -18,4 +18,4 @@ tokio.workspace = true
 ulid.workspace = true
 tempfile = "3"
 recall-engine.workspace = true
-tiktoken-rs = "0.7"
+tiktoken-rs = "0.12"

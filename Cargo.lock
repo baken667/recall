@@ -314,27 +314,12 @@ dependencies = [
 
 [[package]]
 name = "bit-set"
-version = "0.5.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0700ddab506f33b20a03b13996eccd309a48e5ff77d0d95926aa0210fb4e95f1"
-dependencies = [
- "bit-vec 0.6.3",
-]
-
-[[package]]
-name = "bit-set"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
 dependencies = [
- "bit-vec 0.8.0",
+ "bit-vec",
 ]
-
-[[package]]
-name = "bit-vec"
-version = "0.6.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "349f9b6a179ed607305526ca489b34ad0a41aed5f7980fa90eb03160b69598fb"
 
 [[package]]
 name = "bit-vec"
@@ -646,7 +631,7 @@ checksum = "3c963350b2b08aa4b725d7802593245380ab53dacfedcaa971385fc33306c0d4"
 dependencies = [
  "comemo-macros",
  "parking_lot 0.12.5",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "siphasher",
  "slab",
 ]
@@ -1257,22 +1242,22 @@ checksum = "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
 
 [[package]]
 name = "fancy-regex"
-version = "0.13.0"
+version = "0.16.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "531e46835a22af56d1e3b66f04844bed63158bc094a628bec1d321d9b4c44bf2"
+checksum = "998b056554fbe42e03ae0e152895cd1a7e1002aec800fdc6635d20270260c46f"
 dependencies = [
- "bit-set 0.5.3",
+ "bit-set",
  "regex-automata",
  "regex-syntax",
 ]
 
 [[package]]
 name = "fancy-regex"
-version = "0.16.2"
+version = "0.19.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "998b056554fbe42e03ae0e152895cd1a7e1002aec800fdc6635d20270260c46f"
+checksum = "d301f5bf187b3c295fce6468d3875037a0bccc5f6b151c63cac2f85babf21912"
 dependencies = [
- "bit-set 0.8.0",
+ "bit-set",
  "regex-automata",
  "regex-syntax",
 ]
@@ -1519,7 +1504,7 @@ dependencies = [
  "itertools 0.11.0",
  "loro-thunderdome",
  "proc-macro2",
- "rustc-hash 2.1.5",
+ "rustc-hash",
 ]
 
 [[package]]
@@ -1762,7 +1747,7 @@ dependencies = [
  "kurbo",
  "moxcms",
  "phf",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "siphasher",
  "skrifa",
  "smallvec",
@@ -1819,7 +1804,7 @@ dependencies = [
  "hayro-jbig2",
  "hayro-jpeg2000",
  "memchr",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "smallvec",
  "zune-jpeg",
 ]
@@ -2615,7 +2600,7 @@ dependencies = [
  "pdf-writer",
  "png",
  "rayon",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "rustybuzz",
  "siphasher",
  "skrifa",
@@ -2791,7 +2776,7 @@ dependencies = [
  "loro-delta",
  "loro-internal",
  "loro-kv-store",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "tracing",
 ]
 
@@ -2806,7 +2791,7 @@ dependencies = [
  "leb128",
  "loro-rle",
  "nonmax",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "serde",
  "serde_columnar",
  "serde_json",
@@ -2858,7 +2843,7 @@ dependencies = [
  "parking_lot 0.12.5",
  "postcard",
  "rand 0.8.8",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "serde",
  "serde_columnar",
  "serde_json",
@@ -2882,7 +2867,7 @@ dependencies = [
  "lz4_flex",
  "once_cell",
  "quick_cache",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "tracing",
  "xxhash-rust",
 ]
@@ -3768,7 +3753,7 @@ dependencies = [
  "pin-project-lite",
  "quinn-proto",
  "quinn-udp",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "rustls",
  "socket2",
  "thiserror 2.0.21",
@@ -3790,7 +3775,7 @@ dependencies = [
  "rand 0.10.5",
  "rand_pcg",
  "ring",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "rustls",
  "rustls-pki-types",
  "slab",
@@ -4441,12 +4426,6 @@ dependencies = [
  "arrayvec",
  "num-traits",
 ]
-
-[[package]]
-name = "rustc-hash"
-version = "1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08d43f7aa6b08d49f382cde6a7982047c3426db949b1424bc4b7ec9ae12c6ce2"
 
 [[package]]
 name = "rustc-hash"
@@ -5149,7 +5128,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "38803281d1c23166c5ebcb455439a5d2afe711cc909cf88af72448c297756ad6"
 dependencies = [
  "kurbo",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "skrifa",
  "write-fonts",
 ]
@@ -5314,17 +5293,16 @@ dependencies = [
 
 [[package]]
 name = "tiktoken-rs"
-version = "0.7.0"
+version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25563eeba904d770acf527e8b370fe9a5547bacd20ff84a0b6c3bc41288e5625"
+checksum = "2aeff724640cfe13037336ddf35befdffd2909cbdb65cf041cc8a4cf8c584cfa"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
  "bstr",
- "fancy-regex 0.13.0",
- "lazy_static",
+ "fancy-regex 0.19.2",
  "regex",
- "rustc-hash 1.1.0",
+ "rustc-hash",
 ]
 
 [[package]]
@@ -5701,7 +5679,7 @@ dependencies = [
  "arrayvec",
  "comemo",
  "ecow",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "typst-eval",
  "typst-html",
  "typst-layout",
@@ -5731,7 +5709,7 @@ dependencies = [
  "comemo",
  "ecow",
  "indexmap 2.15.0",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "stacker",
  "toml 0.8.23",
  "typst-library",
@@ -5753,7 +5731,7 @@ dependencies = [
  "comemo",
  "ecow",
  "palette",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "time",
  "typst-assets",
  "typst-library",
@@ -5776,7 +5754,7 @@ dependencies = [
  "fontdb",
  "once_cell",
  "parking_lot 0.12.5",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "serde",
  "serde_json",
  "typst-library",
@@ -5806,7 +5784,7 @@ dependencies = [
  "kurbo",
  "libm",
  "memchr",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "rustybuzz",
  "smallvec",
  "ttf-parser",
@@ -5861,7 +5839,7 @@ dependencies = [
  "regex-syntax",
  "roxmltree",
  "rust_decimal",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "rustybuzz",
  "serde",
  "serde_json",
@@ -5918,7 +5896,7 @@ dependencies = [
  "infer",
  "krilla",
  "krilla-svg",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "serde",
  "smallvec",
  "typst-assets",
@@ -5964,7 +5942,7 @@ dependencies = [
  "image",
  "indexmap 2.15.0",
  "itoa",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "ryu",
  "ttf-parser",
  "typst-assets",
@@ -5983,7 +5961,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92a20d79df5d10c7fb0b4f7c18e4b2671edfc21e5ed9ad9894e18cccefd1c70f"
 dependencies = [
  "ecow",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "serde",
  "toml 0.8.23",
  "typst-timing",
@@ -6016,7 +5994,7 @@ dependencies = [
  "once_cell",
  "portable-atomic",
  "rayon",
- "rustc-hash 2.1.5",
+ "rustc-hash",
  "semver",
  "siphasher",
  "smallvec",

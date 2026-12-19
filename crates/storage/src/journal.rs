@@ -113,7 +113,8 @@ type Edit = (Who, Option<String>, Option<String>);
 fn next_id() -> Ulid {
     static IDS: Mutex<Generator> = Mutex::new(Generator::new());
     let mut ids = IDS.lock().unwrap_or_else(|broken| broken.into_inner());
-    ids.generate().unwrap_or_else(|_| Ulid::new())
+    ids.generate()
+        .unwrap_or_else(|overflow| overflow.commit_overflow_increment())
 }
 
 #[derive(Clone)]

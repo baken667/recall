@@ -870,7 +870,7 @@ fn check_title(title: &str) -> Result<&str> {
 /// Short, because ids are repeated in every answer.
 fn new_id() -> String {
     const LENGTH: usize = 10;
-    let random = Ulid::new().to_string().to_lowercase();
+    let random = Ulid::generate().to_string().to_lowercase();
     random[random.len() - LENGTH..].to_owned()
 }
 

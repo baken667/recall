@@ -7,6 +7,8 @@ updates:
       # Has to be the version that openidconnect uses, or both are built.
       - dependency-name: rsa
         update-types: [version-update:semver-minor, version-update:semver-major]
+      # The same with Typst.
+      - dependency-name: imagesize
     groups:
       minor: { update-types: [minor, patch] }
   - package-ecosystem: bun

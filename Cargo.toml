@@ -18,7 +18,7 @@ object_store = { version = "0.14", features = ["aws"] }
 rusqlite = { version = "0.44", features = ["bundled"] }
 rust-stemmers = "1.2"
 tokio = { version = "1", features = ["full"] }
-ulid = "1"
+ulid = "3"
 tempfile = "3"
 recall-core = { path = "crates/core" }
 recall-storage = { path = "crates/storage" }

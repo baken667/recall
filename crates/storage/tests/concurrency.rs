@@ -43,7 +43,7 @@ fn workspace() -> Workspace {
             Arc::new(ThrottledStore::new(InMemory::new(), slow))
         }
     };
-    Workspace::new(store, &format!("test{}", Ulid::new()))
+    Workspace::new(store, &format!("test{}", Ulid::generate()))
 }
 
 /// Each writer keeps its own replica, as a browser tab would.

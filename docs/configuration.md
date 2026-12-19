@@ -10,7 +10,7 @@ The server reads environment variables.
 | --- | --- | --- |
 | `RECALL_LISTEN` | `127.0.0.1:3000` | Address and port to listen on |
 | `RECALL_URL` | `http://localhost:<port>` | Address people open, without a path |
-| `RECALL_WEB` | `apps/web/dist` | Folder with the built web interface |
+| `RECALL_WEB` | `web` next to the program, else `apps/web/dist` | Folder with the built web interface |
 
 ### Storage
 

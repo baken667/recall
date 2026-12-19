@@ -33,22 +33,20 @@ whole pages. Everything lives in your own S3 bucket or a folder, with no databas
 
 ## Quick start
 
-There are no ready builds yet, so you need a recent stable [Rust](https://rustup.rs) and [Bun](https://bun.sh). The first
-build takes several minutes.
+Download the archive for your system from the [latest release](https://github.com/baken667/recall/releases/latest):
+Linux on x64 or arm64, or macOS on Apple silicon. Unpack it and run the server in its folder:
 
 ```sh
-git clone https://github.com/baken667/recall.git
-cd recall
-./scripts/build-web.sh
-RECALL_AUTH=none RECALL_FOLDER=~/recall cargo run --release -p recall-server
+RECALL_AUTH=none RECALL_FOLDER=~/recall ./recall-server
 ```
 
 Open <http://localhost:3000>. For a team, see [Installation](docs/installation.md#server-for-a-team).
+Other systems can [build from source](docs/installation.md#from-source).
 
 ### Command line and AI
 
 ```sh
-cargo install --path crates/cli
+sudo install recall /usr/local/bin/
 recall init --folder ~/recall
 recall import ~/my-notes
 recall search server timeout

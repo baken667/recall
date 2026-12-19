@@ -139,13 +139,24 @@ impl Settings {
             auth,
             signup,
             signup_role,
-            web: var("RECALL_WEB").unwrap_or_else(|| "apps/web/dist".into()).into(),
+            web: var("RECALL_WEB").map_or_else(web_folder, PathBuf::from),
         })
     }
 
     pub fn is_https(&self) -> bool {
         self.origin.starts_with("https://")
     }
+}
+
+/// Archives of a release keep `web` next to the program. In the source it is where the build puts it.
+fn web_folder() -> PathBuf {
+    std::env::current_exe()
+        // The program may be started through a link.
+        .and_then(|exe| exe.canonicalize())
+        .ok()
+        .and_then(|exe| Some(exe.parent()?.join("web")))
+        .filter(|web| web.is_dir())
+        .unwrap_or_else(|| "apps/web/dist".into())
 }
 
 #[cfg(test)]

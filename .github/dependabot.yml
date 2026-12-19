@@ -8,6 +8,9 @@ updates:
   - package-ecosystem: bun
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # Has to be the version that lowlight uses, or both get into the page.
+      - dependency-name: highlight.js
     groups:
       minor: { update-types: [minor, patch] }
   - package-ecosystem: github-actions

@@ -6,7 +6,10 @@ cd "$(dirname "$0")/.."
 # The tool must have exactly the version of the library.
 version=$(cargo metadata --format-version 1 --locked --filter-platform wasm32-unknown-unknown |
   sed -n 's/.*"name":"wasm-bindgen","version":"\([^"]*\)".*/\1/p')
-tool="target/tools/bin/wasm-bindgen"
+tool=$(command -v wasm-bindgen || true)
+if [ "$("$tool" --version 2>/dev/null)" != "wasm-bindgen $version" ]; then
+  tool="target/tools/bin/wasm-bindgen"
+fi
 if [ "$("$tool" --version 2>/dev/null)" != "wasm-bindgen $version" ]; then
   cargo install wasm-bindgen-cli --version "$version" --locked --root target/tools
 fi

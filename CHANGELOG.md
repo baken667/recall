@@ -4,13 +4,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-20
+
 ### Added
 
+- Ready builds for Linux (x64 and arm64) and macOS (Apple silicon)
 - Links to the source code, releases and the list of problems in Settings, under About
 - One request for a star, for those who have opened Recall on three different days
 
 ### Changed
 
+- The server finds the web interface in the `web` folder next to it
 - Building from source without `--release` is three times faster
 
 ## 0.1.0 - 2026-12-20

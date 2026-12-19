@@ -9,24 +9,53 @@ Both can use the same storage at the same time.
 
 ## Requirements
 
-- A recent stable [Rust](https://rustup.rs)
-- [Bun](https://bun.sh), for the web interface only
 - A folder, or a bucket in any S3-compatible storage
 - For emoji, Chinese, Japanese and Korean in exported PDF: any fonts with them on the server. Latin, Greek and
   Cyrillic fonts are built in.
 - A browser from 2024 or later: Chrome 123, Firefox 120, Safari 17.5
 
-Get the source first; the commands below run in its folder:
+## Download
+
+The [latest release](https://github.com/baken667/recall/releases/latest) has archives for these systems:
+
+| Archive | System |
+| --- | --- |
+| `linux-x64` | Linux with glibc 2.35 or later, such as Ubuntu 22.04 and Debian 12 |
+| `linux-arm64` | The same on arm64 |
+| `macos-arm64` | macOS on Apple silicon |
+
+```sh
+curl -LO https://github.com/baken667/recall/releases/download/v0.1.1/recall-0.1.1-linux-x64.tar.gz
+tar -xzf recall-0.1.1-linux-x64.tar.gz
+cd recall-0.1.1-linux-x64
+```
+
+`SHA256SUMS` in the release has the checksums. The archive holds both programs and the `web` folder, which has to stay
+next to `recall-server`.
+
+The programs are not signed by Apple. If macOS refuses to open them after a download in a browser, allow them in
+the unpacked folder: `xattr -dr com.apple.quarantine .`
+
+## From source
+
+You need a recent stable [Rust](https://rustup.rs), and [Bun](https://bun.sh) for the web interface.
 
 ```sh
 git clone https://github.com/baken667/recall.git
 cd recall
+./scripts/build-web.sh
+cargo build --release
 ```
+
+The programs are `target/release/recall` and `target/release/recall-server`. Copy `apps/web/dist` next to the server as
+`web`, or point `RECALL_WEB` to it.
 
 ## Command line tool
 
+Put `recall` into a folder from your `PATH`, then choose where the pages are:
+
 ```sh
-cargo install --path crates/cli
+sudo install recall /usr/local/bin/
 recall init --folder ~/recall
 ```
 
@@ -45,8 +74,7 @@ recall doctor
 Without sign-in, Recall only accepts connections from the same computer.
 
 ```sh
-./scripts/build-web.sh
-RECALL_AUTH=none RECALL_FOLDER=~/recall cargo run --release -p recall-server
+RECALL_AUTH=none RECALL_FOLDER=~/recall ./recall-server
 ```
 
 Open <http://localhost:3000>.
@@ -55,8 +83,7 @@ Open <http://localhost:3000>.
 
 1. Register an application with any OpenID Connect provider, such as Keycloak, Authentik, Google or Auth0.
    The redirect address is `https://recall.example.com/auth/callback`.
-2. Build the web interface and the server: `./scripts/build-web.sh`, then `cargo build --release -p recall-server`. The
-   program is `target/release/recall-server`. Keep `apps/web/dist` next to it and point `RECALL_WEB` there.
+2. [Download](#download) or [build](#from-source) the server.
 3. Set the [variables](configuration.md) and start the server behind a reverse proxy that handles HTTPS.
 
    ```sh

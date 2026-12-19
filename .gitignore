@@ -7,3 +7,4 @@ node_modules/
 /apps/web/public/license.txt
 /apps/web/public/third-party.txt
 .claude/
+/dist

@@ -42,7 +42,8 @@ title of the pull request becomes the commit message.
 ## Releases
 
 Maintainers set the version in `Cargo.toml` and `packages/ui/package.json`, name it in `CHANGELOG.md`, and after merging
-put a tag such as `v0.2.0` on `main`. Tags of releases cannot be moved or deleted.
+put a tag such as `v0.2.0` on `main`. GitHub then builds the
+archives and publishes the release with that part of the changelog. Tags of releases cannot be moved or deleted.
 
 ## License
 

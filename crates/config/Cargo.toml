@@ -1,0 +1,16 @@
+[package]
+name = "recall-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+dirs = "6"
+object_store.workspace = true
+recall-engine.workspace = true
+recall-storage.workspace = true
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"

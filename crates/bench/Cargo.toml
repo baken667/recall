@@ -1,0 +1,21 @@
+[package]
+name = "recall-bench"
+default-run = "recall-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+futures.workspace = true
+object_store.workspace = true
+recall-core.workspace = true
+recall-storage.workspace = true
+recall-index.workspace = true
+tokio.workspace = true
+ulid.workspace = true
+tempfile = "3"
+recall-engine.workspace = true
+tiktoken-rs = "0.7"

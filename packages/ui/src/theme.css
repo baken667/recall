@@ -1,0 +1,276 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+/* Classes used by the components. */
+@source './';
+
+@theme inline {
+  /* Quick at first, then settles. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The font of the system. Inter and JetBrains Mono are loaded only where it has none of its own. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'Inter Variable', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Code', 'JetBrains Mono Variable', monospace;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 0.9375rem;
+  --text-lg--line-height: 1.375rem;
+  --text-xl: 1.0625rem;
+  --text-xl--line-height: 1.5rem;
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.625rem;
+  --text-3xl: 1.5rem;
+  --text-3xl--line-height: 1.875rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.375rem;
+  --color-paper: var(--paper);
+  --color-shelf: var(--shelf);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-faded: var(--faded);
+  --color-line: var(--line);
+  --color-marker: var(--marker);
+  --color-link: var(--link);
+  --color-alarm: var(--alarm);
+  --color-accent: var(--accent);
+  /* The chosen part of a `Segmented`. */
+  --color-thumb: light-dark(#ffffff, color-mix(in srgb, var(--ink) 14%, transparent));
+}
+
+/*
+  A theme is this set of colors for light and dark. An element with `data-theme` shows its
+  own, which is how previews work. What each color is for:
+  paper - the page, shelf - what stands around it, raised - menus and dialogs above both;
+  marker - selected text and what was looked for, accent - a switch that is on and the focus.
+  code-* - parts of code, always on the shelf.
+  Everything else, such as hover or the row you are at, is a shade of ink.
+  Recall is built from #f5f5f7, #1d1d1f, #aaaaaa and #007aff.
+  theme.test.ts checks that text is readable in all of them. For that some colors are darker
+  or lighter than in the original palettes.
+*/
+:root {
+  color-scheme: light dark;
+}
+:root,
+[data-theme='recall'] {
+  --paper: light-dark(#ffffff, #1d1d1f);
+  --shelf: light-dark(#f5f5f7, #151517);
+  --raised: light-dark(#ffffff, #2a2a2d);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --faded: light-dark(#6f6f71, #929294);
+  --line: light-dark(#e4e4e7, #343437);
+  --marker: light-dark(#cce4ff, #163f6c);
+  --link: light-dark(#0066d6, #66b0ff);
+  --alarm: light-dark(#c4262e, #ff8a84);
+  --accent: light-dark(#007aff, #007aff);
+  --code-keyword: light-dark(#9333b8, #d59bf6);
+  --code-string: light-dark(#1a7f37, #8ddb8c);
+  --code-number: light-dark(#ae5600, #f0a868);
+  --code-title: light-dark(#0066d6, #66b0ff);
+}
+[data-theme='ayu'] {
+  --paper: light-dark(#fcfcfc, #10141c);
+  --shelf: light-dark(#f8f9fa, #0d1017);
+  --raised: light-dark(#ffffff, #141821);
+  --ink: light-dark(#3b3f45, #bfbdb6);
+  --faded: light-dark(#6c6f74, #838381);
+  --line: light-dark(#e4e7ea, #262c38);
+  --marker: light-dark(#ffe3bf, #4a3a1c);
+  --link: light-dark(#1876a6, #59c2ff);
+  --alarm: light-dark(#ca3e46, #f07178);
+  --accent: light-dark(#af5d23, #e6b450);
+  --code-keyword: light-dark(#bb5205, #ff8f40);
+  --code-string: light-dark(#5c7b00, #aad94c);
+  --code-number: light-dark(#8c59bf, #d2a6ff);
+  --code-title: light-dark(#1378ab, #59c2ff);
+}
+[data-theme='catppuccin'] {
+  --paper: light-dark(#eff1f5, #1e1e2e);
+  --shelf: light-dark(#e6e9ef, #181825);
+  --raised: light-dark(#eff1f5, #28283d);
+  --ink: light-dark(#393c55, #cdd6f4);
+  --faded: light-dark(#65677b, #8b91aa);
+  --line: light-dark(#ccd0da, #45475a);
+  --marker: light-dark(#e3d3fb, #4b3f66);
+  --link: light-dark(#1c5ee1, #89b4fa);
+  --alarm: light-dark(#ce0f38, #f38ba8);
+  --accent: light-dark(#8839ef, #cba6f7);
+  --code-keyword: light-dark(#8534ef, #cba6f7);
+  --code-string: light-dark(#2f7620, #a6e3a1);
+  --code-number: light-dark(#b44201, #fab387);
+  --code-title: light-dark(#0b59f4, #89b4fa);
+}
+[data-theme='rose-pine'] {
+  --paper: light-dark(#faf4ed, #191724);
+  --shelf: light-dark(#f2e9e1, #1f1d2e);
+  --raised: light-dark(#fffaf3, #26233a);
+  --ink: light-dark(#3e3957, #e0def4);
+  --faded: light-dark(#6b667b, #8d8b9e);
+  --line: light-dark(#dfdad9, #403d52);
+  --marker: light-dark(#f6dcb4, #524f67);
+  --link: light-dark(#286983, #9ccfd8);
+  --alarm: light-dark(#975366, #eb6f92);
+  --accent: light-dark(#7f6b95, #c4a7e7);
+  --code-keyword: light-dark(#286983, #3f91b2);
+  --code-string: light-dark(#945c0f, #f6c177);
+  --code-number: light-dark(#b83f39, #ebbcba);
+  --code-title: light-dark(#765e92, #c4a7e7);
+}
+[data-theme='nord'] {
+  --paper: light-dark(#eceff4, #2e3440);
+  --shelf: light-dark(#e5e9f0, #292e39);
+  --raised: light-dark(#eceff4, #353c4a);
+  --ink: light-dark(#2e3440, #eceff4);
+  --faded: light-dark(#626772, #a3a7af);
+  --line: light-dark(#d8dee9, #434c5e);
+  --marker: light-dark(#c5dde6, #4c566a);
+  --link: light-dark(#4b678a, #88c0d0);
+  --alarm: light-dark(#9d5057, #daa3a9);
+  --accent: light-dark(#56779e, #88c0d0);
+  --code-keyword: light-dark(#4a6990, #81a1c1);
+  --code-string: light-dark(#556f3f, #a3be8c);
+  --code-number: light-dark(#86597d, #b48ead);
+  --code-title: light-dark(#326f80, #88c0d0);
+}
+[data-theme='gruvbox'] {
+  --paper: light-dark(#fbf1c7, #282828);
+  --shelf: light-dark(#f2e5bc, #1d2021);
+  --raised: light-dark(#fbf1c7, #32302f);
+  --ink: light-dark(#3c3836, #f4ecd5);
+  --faded: light-dark(#6b655a, #9c988b);
+  --line: light-dark(#d5c4a1, #3c3836);
+  --marker: light-dark(#f4cf83, #665c54);
+  --link: light-dark(#076678, #83a598);
+  --alarm: light-dark(#9d0006, #fc6d5d);
+  --accent: light-dark(#af3a03, #fabd2f);
+  --code-keyword: light-dark(#9d0006, #fb4934);
+  --code-string: light-dark(#6b670c, #b8bb26);
+  --code-number: light-dark(#8f3f71, #d3869b);
+  --code-title: light-dark(#8c5b0f, #fabd2f);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  ::selection,
+  mark {
+    background: var(--marker);
+    color: inherit;
+  }
+}
+
+/* Heights of things to press. Fingers need more room than a mouse. */
+@utility control {
+  height: 1.875rem;
+  border-radius: 0.375rem;
+  @media (pointer: coarse) {
+    height: 2.5rem;
+  }
+}
+@utility control-square {
+  width: 1.875rem;
+  @media (pointer: coarse) {
+    width: 2.5rem;
+  }
+}
+
+/* Windows over the page. The inner corners of a menu are its own ones less the gap. */
+@utility popup {
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  border-radius: 0.625rem;
+  background: var(--raised);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 8px 28px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.45));
+  outline: none;
+  /* A menu grows from its button. */
+  transform-origin: var(--bits-floating-transform-origin, center);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: popup-in var(--popup-in, 0.16s) var(--ease-soft);
+    &[data-state='closed'] {
+      animation: popup-out var(--popup-out, 0.13s) ease-in forwards;
+    }
+    /* From one hint to the next there is nothing to open. */
+    &[data-state='instant-open'] {
+      animation: none;
+    }
+  }
+  &[data-state='closed'] {
+    pointer-events: none !important;
+  }
+}
+@utility popup-window {
+  --popup-in: 0.26s;
+  --popup-out: 0.18s;
+  --popup-shift: 0.625rem;
+  border-radius: 0.875rem;
+  box-shadow: 0 16px 60px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.6));
+}
+@utility scrim {
+  position: fixed;
+  inset: 0;
+  background: light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.5));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-in 0.26s var(--ease-soft);
+    &[data-state='closed'] {
+      animation: fade-out 0.18s ease-in forwards;
+    }
+  }
+  &[data-state='closed'] {
+    pointer-events: none !important;
+  }
+}
+/* Something that takes its place on the page, without moving. */
+@utility fade-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-in 0.2s ease-out;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* `transform` and not `translate`, which keeps windows in the middle. */
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--popup-shift, 0rem)) scale(0.96);
+  }
+}
+@keyframes popup-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--popup-shift, 0rem) / 2)) scale(0.98);
+  }
+}

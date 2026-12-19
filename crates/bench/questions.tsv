@@ -1,0 +1,12 @@
+tokio minimum supported rust version	tokio-1.54.2 README	1.85
+tempfile wasi temporary directory panic	tempfile-3.27.0 README	override_temp_dir
+tempfile minimum required rust version	tempfile-3.27.0 README	1.63.0
+rustls required rust version	rustls-0.23.49 README	1.71
+sqlx recommended sqlite version link errors	sqlx-0.8.6 README	3.20.0
+sqlx rustls supported tls versions	sqlx-0.8.6 README	TLS 1.2 and 1.3
+axum msrv	axum-0.8.9 README	1.80
+rmcp build without chrono	rmcp-3.16.0 README	default-features = false
+bitflags can it define bitfields	bitflags-2.13.2 README	define bitfields
+ring project history year	ring-0.17.14 README	2015
+redis async cluster connections pooling	redis-1.8.1 README	don't require pooling
+rustls default cryptography provider	rustls-0.23.49 README	aws-lc-rs

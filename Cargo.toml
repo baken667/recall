@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+repository = "https://github.com/baken667/recall"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1"
+bytes = "1"
+futures = "0.3"
+loro = "1.21"
+object_store = { version = "0.14", features = ["aws"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+rust-stemmers = "1.2"
+tokio = { version = "1", features = ["full"] }
+ulid = "1"
+tempfile = "3"
+recall-core = { path = "crates/core" }
+recall-storage = { path = "crates/storage" }
+recall-index = { path = "crates/index" }
+recall-engine = { path = "crates/engine" }
+recall-pdf = { path = "crates/pdf" }
+recall-config = { path = "crates/config" }
+
+# Typst is several times slower without this, and nobody debugs it here.
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

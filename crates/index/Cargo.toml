@@ -1,0 +1,23 @@
+[package]
+name = "recall-index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+anyhow.workspace = true
+futures.workspace = true
+recall-core.workspace = true
+recall-storage.workspace = true
+rusqlite.workspace = true
+rust-stemmers.workspace = true
+ulid.workspace = true
+tempfile = "3"
+zstd = "0.13"
+
+[dev-dependencies]
+object_store.workspace = true
+tokio.workspace = true

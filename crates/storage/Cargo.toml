@@ -1,0 +1,20 @@
+[package]
+name = "recall-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytes.workspace = true
+futures.workspace = true
+object_store.workspace = true
+recall-core.workspace = true
+serde = "1"
+serde_json = "1"
+ulid.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

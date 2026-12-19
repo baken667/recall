@@ -1,0 +1,17 @@
+[package]
+name = "recall-pdf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytes.workspace = true
+imagesize = "0.14"
+pulldown-cmark = { version = "0.13", default-features = false }
+typst = "0.15.1"
+typst-kit = { version = "0.15.1", default-features = false, features = ["scan-fonts"] }
+typst-layout = "0.15.1"
+typst-pdf = "0.15.1"

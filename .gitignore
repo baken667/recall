@@ -1,0 +1,9 @@
+target/
+.DS_Store
+.env
+node_modules/
+/apps/web/dist/
+/apps/web/src/wasm/
+/apps/web/public/license.txt
+/apps/web/public/third-party.txt
+.claude/

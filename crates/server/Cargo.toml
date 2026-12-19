@@ -18,7 +18,7 @@ tokio.workspace = true
 tokio-util = { version = "0.7", features = ["io"] }
 futures.workspace = true
 base64 = "0.22"
-getrandom = "0.3"
+getrandom = "0.4"
 hmac = "0.13"
 openidconnect = "4"
 serde = { version = "1", features = ["derive"] }

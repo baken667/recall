@@ -32,6 +32,6 @@ tempfile.workspace = true
 tower-http = { version = "0.6", features = ["fs"] }
 
 [dev-dependencies]
-rsa = "0.9"
+rsa = "0.10"
 zip = { version = "9", default-features = false }
 recall-core.workspace = true

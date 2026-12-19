@@ -3,6 +3,10 @@ updates:
   - package-ecosystem: cargo
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # Has to be the version that openidconnect uses, or both are built.
+      - dependency-name: rsa
+        update-types: [version-update:semver-minor, version-update:semver-major]
     groups:
       minor: { update-types: [minor, patch] }
   - package-ecosystem: bun

@@ -17,7 +17,7 @@ recall-pdf.workspace = true
 tokio.workspace = true
 tokio-util = { version = "0.7", features = ["io"] }
 futures.workspace = true
-base64 = "0.22"
+base64 = "0.23"
 getrandom = "0.3"
 hmac = "0.13"
 openidconnect = "4"

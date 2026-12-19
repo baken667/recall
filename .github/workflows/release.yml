@@ -30,7 +30,7 @@ jobs:
         with:
           tool: wasm-bindgen@${{ steps.wasm-bindgen.outputs.version }}
       - run: ./scripts/build-web.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web
           path: apps/web/dist
@@ -54,7 +54,7 @@ jobs:
           path: apps/web/dist
       - run: ./scripts/package.sh
       - run: ./scripts/check-package.sh dist/*.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.runner }}
           path: dist/*.tar.gz

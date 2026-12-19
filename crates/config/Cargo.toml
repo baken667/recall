@@ -13,4 +13,4 @@ object_store.workspace = true
 recall-engine.workspace = true
 recall-storage.workspace = true
 serde = { version = "1", features = ["derive"] }
-toml = "0.9"
+toml = "1.2"

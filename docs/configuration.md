@@ -48,6 +48,9 @@ These links appear in Settings, under Legal.
 | `RECALL_PRIVACY_URL` | Your privacy policy |
 | `RECALL_TERMS_URL` | Your terms of use |
 
+The interface asks each person once for a star on GitHub. It loads nothing from there: only links a person opens lead
+to GitHub.
+
 ### Roles
 
 | | Viewer | Editor | Admin |

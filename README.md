@@ -66,6 +66,8 @@ claude mcp add --scope user recall -- recall mcp
 
 ## Contributing
 
+If Recall is useful to you, a star helps others find it. [Report a problem or suggest an idea](https://github.com/baken667/recall/issues/new/choose).
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## License

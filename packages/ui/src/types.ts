@@ -6,5 +6,7 @@ export interface ButtonProps extends Omit<HTMLButtonAttributes, 'onclick'> {
   size?: 'normal' | 'icon'
   /** Makes it a link that looks like a button. */
   href?: string
+  target?: string
+  rel?: string
   onclick?: (event: MouseEvent) => void
 }

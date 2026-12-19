@@ -1,6 +1,7 @@
 // What can be done from anywhere: by a shortcut or by its name in search.
 import { themes, type IconName } from '@recall/ui'
 import { app } from './app.svelte'
+import { github } from './github'
 import type { Key } from './i18n.svelte'
 import { settings } from './settings.svelte'
 
@@ -49,6 +50,7 @@ export const actions: Action[] = [
   { key: 'nextTheme', icon: 'palette', keys: 'mod+alt+shift+l', over: true, run: nextTheme },
   { key: 'settings', icon: 'settings', keys: 'mod+,', over: true, run: () => app.openSettings() },
   { key: 'shortcuts', icon: 'keyboard', keys: 'mod+/', over: true, run: section('shortcuts') },
+  { key: 'reportProblem', icon: 'bug', over: true, run: () => open(github.issues, '_blank', 'noreferrer') },
   { key: 'projectSettings', icon: 'project', keys: 'mod+shift+,', over: true, allowed: admin, run: section('project') },
   { key: 'projects', icon: 'folders', keys: 'mod+alt+o', over: true, allowed: admin, run: section('projects') },
 ]

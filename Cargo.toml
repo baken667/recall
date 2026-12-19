@@ -27,9 +27,19 @@ recall-engine = { path = "crates/engine" }
 recall-pdf = { path = "crates/pdf" }
 recall-config = { path = "crates/config" }
 
-# Typst is several times slower without this, and nobody debugs it here.
+# Optimizing dependencies made a clean build three times longer. Line numbers are enough for backtraces.
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.dev.package."*"]
-opt-level = 1
+debug = false
+
+# The test sign-in provider makes an RSA key, which takes seconds without this.
+[profile.dev.package.rsa]
+opt-level = 2
+
+[profile.dev.package.num-bigint-dig]
+opt-level = 2
 
 [profile.wasm]
 inherits = "release"

@@ -12,27 +12,56 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  # Nobody opens a debugger here.
+  CARGO_PROFILE_DEV_DEBUG: 0
+
 jobs:
-  rust:
+  lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
+      - uses: Swatinem/rust-cache@v2
+        with:
+          # Pull requests read the cache of main. Their own would only push it out.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo test --workspace --locked
       - run: cargo check -p recall-core --target wasm32-unknown-unknown --locked
+
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo test --workspace --locked
 
   web:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    env:
+      # The smallest file takes a minute longer and is not needed for tests.
+      CARGO_PROFILE_WASM_LTO: "false"
+      CARGO_PROFILE_WASM_CODEGEN_UNITS: 16
     steps:
       - uses: actions/checkout@v5
       - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: oven-sh/setup-bun@v2
+      # The same version as the library. Without this it is built from source.
+      - id: wasm-bindgen
+        run: echo "version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p;}' Cargo.lock)" >> "$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ steps.wasm-bindgen.outputs.version }}
       - run: ./scripts/build-web.sh
       - run: bun test
         working-directory: apps/web

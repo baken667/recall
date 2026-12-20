@@ -3914,7 +3914,7 @@ dependencies = [
 
 [[package]]
 name = "recall-bench"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "futures",
@@ -3931,7 +3931,7 @@ dependencies = [
 
 [[package]]
 name = "recall-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -3946,7 +3946,7 @@ dependencies = [
 
 [[package]]
 name = "recall-config"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "dirs 7.0.0",
@@ -3959,7 +3959,7 @@ dependencies = [
 
 [[package]]
 name = "recall-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "loro",
@@ -3967,7 +3967,7 @@ dependencies = [
 
 [[package]]
 name = "recall-engine"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "bytes",
@@ -3986,7 +3986,7 @@ dependencies = [
 
 [[package]]
 name = "recall-index"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "futures",
@@ -4004,7 +4004,7 @@ dependencies = [
 
 [[package]]
 name = "recall-pdf"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "bytes",
@@ -4018,7 +4018,7 @@ dependencies = [
 
 [[package]]
 name = "recall-server"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "axum",
@@ -4050,7 +4050,7 @@ dependencies = [
 
 [[package]]
 name = "recall-storage"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "bytes",
@@ -4065,7 +4065,7 @@ dependencies = [
 
 [[package]]
 name = "recall-wasm"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "recall-core",
  "wasm-bindgen",

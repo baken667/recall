@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-20
+
 ### Added
 
 - Docker image for x64 and arm64 in the GitHub Container Registry
@@ -12,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - The server stops at once when systemd, Docker or a hosting platform asks it to
+- Records of the journal stay in order however many are made within a millisecond
 
 ## 0.1.1 - 2026-12-20
 

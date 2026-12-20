@@ -24,7 +24,24 @@ async fn main() -> Result<()> {
         .with_context(|| format!("cannot listen on {listen}"))?;
     tracing::info!("open {origin}");
     axum::serve(listener, router(app))
-        .with_graceful_shutdown(async { drop(tokio::signal::ctrl_c().await) })
+        .with_graceful_shutdown(stopped())
         .await?;
     Ok(())
+}
+
+/// Ctrl+C in a terminal, or the signal that systemd and hosting platforms send.
+async fn stopped() {
+    let interrupt = tokio::signal::ctrl_c();
+    #[cfg(unix)]
+    {
+        use tokio::signal::unix::{SignalKind, signal};
+        if let Ok(mut terminate) = signal(SignalKind::terminate()) {
+            tokio::select! {
+                _ = interrupt => {}
+                _ = terminate.recv() => {}
+            }
+            return;
+        }
+    }
+    drop(interrupt.await);
 }

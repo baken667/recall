@@ -13,14 +13,14 @@
 - [x] Tags
 - [x] Colors for code
 - [x] Shortcuts that can be changed
-- [x] Ready builds and a Docker image
+- [x] Ready builds, a Docker image and deployment to Render
 
 ## Before 1.0
 
 - [ ] To-dos: tasks from all pages in one place
 - [ ] Real-time collaboration
 - [ ] Command line tool that signs in to a server
-- [ ] Deployment to Cloudflare, Vercel and Render
+- [ ] Deployment to Cloudflare and Vercel
 - [ ] Desktop app with the same editor, and a menu bar app
 - [ ] Permanent deletion of pages
 

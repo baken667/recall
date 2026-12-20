@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Docker image for x64 and arm64 in the GitHub Container Registry
+- `render.yaml` to run Recall on Render
+
+### Fixed
+
+- The server stops at once when systemd, Docker or a hosting platform asks it to
 
 ## 0.1.1 - 2026-12-20
 

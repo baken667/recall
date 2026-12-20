@@ -9,7 +9,7 @@ The server reads environment variables.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `RECALL_LISTEN` | `127.0.0.1:3000` | Address and port to listen on |
-| `RECALL_URL` | `http://localhost:<port>` | Address people open, without a path |
+| `RECALL_URL` | `http://localhost:<port>` | Address people open, without a path. On Render its own address is the default |
 | `RECALL_WEB` | `web` next to the program, else `apps/web/dist` | Folder with the built web interface |
 
 ### Storage

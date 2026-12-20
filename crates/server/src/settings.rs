@@ -73,7 +73,10 @@ impl Settings {
             .unwrap_or_else(|| "127.0.0.1:3000".into())
             .parse()
             .context("RECALL_LISTEN must look like 127.0.0.1:3000")?;
-        let url = var("RECALL_URL").unwrap_or_else(|| format!("http://localhost:{}", listen.port()));
+        let url = var("RECALL_URL")
+            // Render tells each service its own address.
+            .or_else(|| var("RENDER_EXTERNAL_URL"))
+            .unwrap_or_else(|| format!("http://localhost:{}", listen.port()));
         let url = url::Url::parse(&url).context("RECALL_URL is not a URL")?;
         ensure!(
             matches!(url.scheme(), "http" | "https") && url.path() == "/" && url.query().is_none(),
@@ -165,6 +168,19 @@ mod tests {
 
     fn parse(vars: &[(&str, &str)]) -> Result<Settings> {
         Settings::parse(|name| vars.iter().find(|(n, _)| *n == name).map(|(_, v)| v.to_string()))
+    }
+
+    #[test]
+    fn takes_the_address_from_render() {
+        let render = ("RENDER_EXTERNAL_URL", "https://recall-ab12.onrender.com");
+        let oidc = [
+            ("OIDC_ISSUER", "https://id.example.com"),
+            ("OIDC_CLIENT_ID", "x"),
+            render,
+        ];
+        assert_eq!(parse(&oidc).unwrap().origin, render.1);
+        let own = [&oidc[..], &[("RECALL_URL", "https://recall.example.com")]].concat();
+        assert_eq!(parse(&own).unwrap().origin, "https://recall.example.com");
     }
 
     #[test]

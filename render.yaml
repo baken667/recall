@@ -1,0 +1,26 @@
+# Runs Recall on https://render.com. See docs/installation.md#render.
+services:
+  - type: web
+    name: recall
+    runtime: image
+    image:
+      url: ghcr.io/baken667/recall:0.1
+    plan: free
+    healthCheckPath: /v1/about
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: RECALL_BUCKET
+        sync: false
+      - key: RECALL_ENDPOINT
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: OIDC_ISSUER
+        value: https://accounts.google.com
+      - key: OIDC_CLIENT_ID
+        sync: false
+      - key: OIDC_CLIENT_SECRET
+        sync: false

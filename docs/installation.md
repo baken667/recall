@@ -68,6 +68,20 @@ it are the same as in [Server for a team](#server-for-a-team).
 - `RECALL_AUTH=none` does not work with published ports, because then the server would accept connections from outside the
   container. To use Recall alone, take the [archive](#download).
 
+## Render
+
+[Render](https://render.com) can run the image, and its free plan is enough for a small team. Free services have no disk,
+so the pages go to a bucket. They also sleep after 15 minutes without visitors and take about a minute to wake up.
+
+1. Create a private bucket in any S3-compatible storage, and keys that can only read and write that bucket.
+2. Register a web application with an OpenID Connect provider. `render.yaml` expects Google; for another one change
+   `OIDC_ISSUER` in Render afterwards.
+3. Open <https://render.com/deploy?repo=https://github.com/baken667/recall> and enter the bucket and the keys.
+4. Copy the address of the new service. Add `https://<address>/auth/callback` to the redirect addresses of the provider.
+5. Open the link from the log of the service to become the first administrator.
+
+Render does not update the image by itself: choose **Manual Deploy** after a release.
+
 ## From source
 
 You need a recent stable [Rust](https://rustup.rs), and [Bun](https://bun.sh) for the web interface.

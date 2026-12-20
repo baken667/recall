@@ -25,9 +25,9 @@ The [latest release](https://github.com/baken667/recall/releases/latest) has arc
 | `macos-arm64` | macOS on Apple silicon |
 
 ```sh
-curl -LO https://github.com/baken667/recall/releases/download/v0.1.1/recall-0.1.1-linux-x64.tar.gz
-tar -xzf recall-0.1.1-linux-x64.tar.gz
-cd recall-0.1.1-linux-x64
+curl -LO https://github.com/baken667/recall/releases/download/v0.1.2/recall-0.1.2-linux-x64.tar.gz
+tar -xzf recall-0.1.2-linux-x64.tar.gz
+cd recall-0.1.2-linux-x64
 ```
 
 `SHA256SUMS` in the release has the checksums. The archive holds both programs and the `web` folder, which has to stay
@@ -39,7 +39,7 @@ the unpacked folder: `xattr -dr com.apple.quarantine .`
 ## Docker
 
 `ghcr.io/baken667/recall` has the server for x64 and arm64. `latest` is the newest release, `0.1` the newest 0.1.x, and
-`0.1.1` never changes.
+`0.1.2` never changes.
 
 ```yaml
 # compose.yaml

@@ -61,6 +61,35 @@ pub struct Page {
     pub folder: String,
 }
 
+/// What the index keeps of a document, to tell whether a copy of it is current.
+#[derive(Debug, Clone, PartialEq)]
+pub struct State {
+    title: String,
+    body: String,
+    folder: String,
+    deleted: bool,
+}
+
+impl State {
+    pub fn of(doc: &recall_core::Doc) -> Self {
+        let deleted = doc.is_deleted();
+        Self {
+            title: doc.title(),
+            body: if deleted { String::new() } else { doc.body() },
+            folder: doc.folder(),
+            deleted,
+        }
+    }
+
+    pub fn is_deleted(&self) -> bool {
+        self.deleted
+    }
+
+    pub fn differs_only_in_text(&self, other: &Self) -> bool {
+        (&self.title, &self.folder, self.deleted) == (&other.title, &other.folder, other.deleted)
+    }
+}
+
 /// A page in a list.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct Listed {
@@ -231,6 +260,45 @@ impl Index {
         result
     }
 
+    /// Takes in a change this process has just written, without reading the bucket. `before` is the
+    /// document the change was made to, `None` for a new one. Does nothing and answers false if the
+    /// index knows another text: someone else wrote too, and only a sync can put that together.
+    pub fn absorb(&mut self, entry: &LogEntry, before: Option<&State>, loaded: &Loaded) -> Result<bool> {
+        if !self.db.is_autocommit() {
+            self.db.execute_batch("ROLLBACK")?;
+        }
+        self.db.execute_batch("BEGIN IMMEDIATE")?;
+        let result = self.absorb_locked(entry, before, loaded);
+        self.db
+            .execute_batch(if result.is_ok() { "COMMIT" } else { "ROLLBACK" })?;
+        result
+    }
+
+    fn absorb_locked(&self, entry: &LogEntry, before: Option<&State>, loaded: &Loaded) -> Result<bool> {
+        if self.state(&entry.doc)?.as_ref() != before {
+            return Ok(false);
+        }
+        self.replace(&entry.doc, loaded)?;
+        self.mark(std::slice::from_ref(entry))?;
+        Ok(true)
+    }
+
+    pub fn state(&self, doc: &str) -> Result<Option<State>> {
+        let found = self
+            .db
+            .prepare_cached("SELECT title, body, folder, deleted FROM docs WHERE id = ?1")?
+            .query_row([doc], |r| {
+                Ok(State {
+                    title: r.get(0)?,
+                    body: r.get(1)?,
+                    folder: r.get(2)?,
+                    deleted: r.get(3)?,
+                })
+            })
+            .optional()?;
+        Ok(found)
+    }
+
     async fn sync_locked(&mut self, ws: &Workspace, now: u64) -> Result<Synced> {
         let last = self.last_sync()?;
         let tail = last.filter(|last| now.saturating_sub(*last) < LOG_RETENTION_MS - CLOCK_MARGIN_MS);
@@ -318,14 +386,19 @@ impl Index {
 
     /// Marks only what decided which pages to reload: later arrivals must look new next time.
     fn finish(&self, fresh: &[LogEntry], now: u64) -> Result<()> {
-        let mut mark = self.db.prepare("INSERT OR IGNORE INTO seen VALUES (?1, ?2)")?;
-        for entry in fresh {
-            mark.execute(params![entry_key(entry), entry.id.timestamp_ms() as i64])?;
-        }
+        self.mark(fresh)?;
         let old = now.saturating_sub(2 * LOG_RETENTION_MS) as i64;
         self.db.execute("DELETE FROM seen WHERE ms < ?1", [old])?;
         self.db
             .execute("INSERT OR REPLACE INTO meta VALUES ('synced', ?1)", [now as i64])?;
+        Ok(())
+    }
+
+    fn mark(&self, entries: &[LogEntry]) -> Result<()> {
+        let mut mark = self.db.prepare("INSERT OR IGNORE INTO seen VALUES (?1, ?2)")?;
+        for entry in entries {
+            mark.execute(params![entry_key(entry), entry.id.timestamp_ms() as i64])?;
+        }
         Ok(())
     }
 

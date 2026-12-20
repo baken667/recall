@@ -74,6 +74,7 @@ it are the same as in [Server for a team](#server-for-a-team).
 so the pages go to a bucket. They also sleep after 15 minutes without visitors and take about a minute to wake up.
 
 1. Create a private bucket in any S3-compatible storage, and keys that can only read and write that bucket.
+   Choose one close to the region of the service, `frankfurt` in `render.yaml`: every change waits for the bucket.
 2. Register a web application with an OpenID Connect provider. `render.yaml` expects Google; for another one change
    `OIDC_ISSUER` in Render afterwards.
 3. Open <https://render.com/deploy?repo=https://github.com/baken667/recall> and enter the bucket and the keys.

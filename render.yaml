@@ -6,6 +6,8 @@ services:
     image:
       url: ghcr.io/baken667/recall:0.1
     plan: free
+    # The closer to the bucket, the faster: it cannot be changed later. Others: oregon, ohio, virginia, singapore.
+    region: frankfurt
     healthCheckPath: /v1/about
     envVars:
       - key: PORT

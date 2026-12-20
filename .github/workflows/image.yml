@@ -56,7 +56,7 @@ jobs:
           curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors http://localhost:3917/v1/about
           docker stop check
           test "$(docker inspect --format '{{.State.ExitCode}}' check)" = 0
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io

@@ -41,7 +41,7 @@ RECALL_AUTH=none RECALL_FOLDER=~/recall ./recall-server
 ```
 
 Open <http://localhost:3000>. For a team, see [Installation](docs/installation.md#server-for-a-team).
-Other systems can [build from source](docs/installation.md#from-source).
+There is also a [Docker image](docs/installation.md#docker). Other systems can [build from source](docs/installation.md#from-source).
 
 ### Command line and AI
 

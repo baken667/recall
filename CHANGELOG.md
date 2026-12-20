@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added
+
+- Docker image for x64 and arm64 in the GitHub Container Registry
+
 ## 0.1.1 - 2026-12-20
 
 ### Added

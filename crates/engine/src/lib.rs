@@ -6,7 +6,7 @@ mod folders;
 mod text;
 
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{HashMap, HashSet, VecDeque},
     path::Path,
     sync::atomic::{AtomicBool, Ordering},
     time::{Duration, Instant},
@@ -17,9 +17,9 @@ use bytes::Bytes;
 use recall_core::Doc;
 pub use recall_core::check_tag;
 pub use recall_index::{Arrow, Edge, Listed, Page};
-use recall_index::{Index, LOG_RETENTION_MS, VERSION};
+use recall_index::{Index, LOG_RETENTION_MS, State, VERSION};
 use recall_storage::{
-    Policy, Workspace,
+    Loaded, Policy, Workspace,
     journal::{Action, Entry, Journal, Who},
     now_ms,
 };
@@ -34,6 +34,8 @@ pub const READ_BUDGET: usize = 2000;
 
 /// A page with this many loose updates is compacted by whoever writes next.
 const MAX_UPDATES: usize = 50;
+/// Documents kept in memory.
+const MAX_DOCS: usize = 32;
 /// No more than this share of a search budget goes to one hit.
 const HIT_SHARE: usize = 4;
 const MAX_HITS: usize = 20;
@@ -60,6 +62,29 @@ struct Author {
 struct Cached {
     index: Index,
     synced: Option<Instant>,
+    /// Documents opened lately, the newest last. The bucket may be far away, and reading one
+    /// takes three requests in a row. A copy is only used while the index knows the same text.
+    docs: VecDeque<(String, Loaded)>,
+}
+
+impl Cached {
+    fn keep(&mut self, id: &str, loaded: Loaded) {
+        self.docs.retain(|(known, _)| known != id);
+        if self.docs.len() >= MAX_DOCS {
+            self.docs.pop_front();
+        }
+        self.docs.push_back((id.to_owned(), loaded));
+    }
+
+    /// Takes the copy out, so a failure later leaves no half-changed one behind.
+    fn take(&mut self, id: &str) -> Result<Option<Loaded>> {
+        let Some(at) = self.docs.iter().position(|(known, _)| known == id) else {
+            return Ok(None);
+        };
+        let found = self.docs.remove(at).map(|(_, loaded)| loaded);
+        let known = self.index.state(id)?;
+        Ok(found.filter(|loaded| known == Some(State::of(&loaded.doc))))
+    }
 }
 
 impl std::ops::Deref for Cached {
@@ -166,7 +191,11 @@ impl Engine {
         };
         Ok(Self {
             ws,
-            index: Mutex::new(Cached { index, synced: None }),
+            index: Mutex::new(Cached {
+                index,
+                synced: None,
+                docs: VecDeque::new(),
+            }),
             max_age: Duration::ZERO,
             dirty: AtomicBool::new(false),
             author: None,
@@ -210,6 +239,24 @@ impl Engine {
     async fn append(&self, id: &str, update: Vec<u8>) -> Result<()> {
         self.ws.append(id, update).await?;
         self.dirty.store(true, Ordering::Relaxed);
+        Ok(())
+    }
+
+    /// Writes one change and takes it into the index and the memory, so nothing is read back.
+    async fn save(
+        &self,
+        cached: &mut Cached,
+        id: &str,
+        before: Option<&State>,
+        loaded: Loaded,
+        data: Vec<u8>,
+    ) -> Result<()> {
+        let entry = self.ws.append(id, data).await?;
+        // The change is already saved, so trouble with the index only means a full look later.
+        match cached.index.absorb(&entry, before, &loaded) {
+            Ok(true) => cached.keep(id, loaded),
+            _ => self.dirty.store(true, Ordering::Relaxed),
+        }
         Ok(())
     }
 
@@ -543,7 +590,14 @@ impl Engine {
             if index.find(&name)?.is_empty()
                 && let Claim::Ours(id) = self.claim(&name).await?
             {
-                self.append(&id, new_doc(&folder, &name, "")?.snapshot()?).await?;
+                let doc = new_doc(&folder, &name, "")?;
+                let loaded = Loaded {
+                    doc,
+                    snapshots: vec![],
+                    updates: 1,
+                };
+                let data = loaded.doc.snapshot()?;
+                self.save(&mut index, &id, None, loaded, data).await?;
                 return Ok(Listed {
                     id,
                     title: name,
@@ -557,28 +611,49 @@ impl Engine {
 
     /// The whole document for an editor. Merging it twice is harmless.
     pub async fn snapshot(&self, id: &str) -> Result<Vec<u8>> {
-        self.ws.load(id).await?.doc.snapshot()
+        let mut index = self.index.lock().await;
+        self.refresh(&mut index).await?;
+        let loaded = match index.take(id)? {
+            Some(loaded) => loaded,
+            None => self.ws.load(id).await?,
+        };
+        let snapshot = loaded.doc.snapshot()?;
+        index.keep(id, loaded);
+        Ok(snapshot)
     }
 
     /// Saves an update made in an editor. Title, folder and deletion have their own operations,
     /// so an update that touches them is refused.
     pub async fn apply(&self, id: &str, update: Vec<u8>) -> Result<()> {
         // Keeps writes of this process in order.
-        let _order = self.index.lock().await;
-        let mut loaded = self.ws.load(id).await?;
-        let (title, folder) = (loaded.doc.title(), loaded.doc.folder());
-        ensure!(!loaded.doc.is_deleted(), "the page is deleted");
+        let mut index = self.index.lock().await;
+        let kept = index.take(id)?;
+        let was_kept = kept.is_some();
+        let mut loaded = match kept {
+            Some(loaded) => loaded,
+            None => self.ws.load(id).await?,
+        };
+        let mut before = State::of(&loaded.doc);
         loaded.doc.import(&update).context("damaged update")?;
+        if loaded.doc.is_incomplete() && was_kept {
+            // It builds on something this process has not seen.
+            loaded = self.ws.load(id).await?;
+            before = State::of(&loaded.doc);
+            loaded.doc.import(&update).context("damaged update")?;
+        }
         ensure!(
             !loaded.doc.is_incomplete(),
             "the update is based on changes that were not saved"
         );
+        ensure!(!before.is_deleted(), "the page is deleted");
         ensure!(
-            loaded.doc.title() == title && loaded.doc.folder() == folder && !loaded.doc.is_deleted(),
+            before.differs_only_in_text(&State::of(&loaded.doc)),
             "the update may only change the text"
         );
-        self.append(id, update).await?;
-        self.tidy(id, loaded.updates + 1).await;
+        loaded.updates += 1;
+        let updates = loaded.updates;
+        self.save(&mut index, id, Some(&before), loaded, update).await?;
+        self.tidy(id, updates).await;
         Ok(())
     }
 

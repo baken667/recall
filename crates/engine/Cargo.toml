@@ -22,3 +22,4 @@ zip = { version = "9", default-features = false, features = ["deflate-flate2-zli
 [dev-dependencies]
 object_store.workspace = true
 tempfile = "3"
+tokio = { workspace = true, features = ["test-util"] }

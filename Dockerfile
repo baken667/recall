@@ -1,7 +1,7 @@
 # The server in a container. Takes the archives of a release from dist, so nothing is compiled here:
 #   gh release download v0.1.1 --pattern '*linux*' --dir dist
 #   docker build --build-arg VERSION=0.1.1 --tag recall .
-FROM --platform=$BUILDPLATFORM debian:12-slim AS files
+FROM --platform=$BUILDPLATFORM debian:13-slim AS files
 ARG VERSION
 ARG TARGETARCH
 COPY dist/recall-${VERSION}-linux-*.tar.gz /tmp/
